@@ -1,0 +1,330 @@
+/* Royal Event - Premium Event Registration & Management System CSS */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+    --bg-dark: #060F24;
+    --navy-dark: #0B1B3D;
+    --royal-blue: #0D2352;
+    --royal-card: rgba(13, 35, 82, 0.7);
+    --gold: #D4AF37;
+    --gold-light: #F3E5AB;
+    --gold-dark: #C59B27;
+    --text-white: #FFFFFF;
+    --text-muted: #A0AEC0;
+    --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C59B27 100%);
+    --gold-gradient-hover: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #E5C158 100%);
+    --blue-gradient: linear-gradient(135deg, #0B1B3D 0%, #0D2352 100%);
+    --glass-border: rgba(212, 175, 55, 0.25);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    --bg-dark: #F4F7FE;
+    --navy-dark: #FFFFFF;
+    --royal-blue: #EAEFFC;
+    --royal-card: rgba(255, 255, 255, 0.85);
+    --text-white: #1A202C;
+    --text-muted: #4A5568;
+    --glass-border: rgba(212, 175, 55, 0.4);
+    --glass-shadow: 0 10px 25px rgba(11, 27, 61, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+    transition: var(--transition);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* General Typography & Utility */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+.text-gold {
+    color: var(--gold) !important;
+}
+
+.text-gradient-gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-glass {
+    background: var(--royal-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+}
+
+/* Navbar */
+.navbar-royal {
+    background: rgba(6, 15, 36, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition);
+}
+.navbar-royal .navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.navbar-royal .nav-link {
+    color: #E2E8F0;
+    font-weight: 500;
+    margin: 0 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+.navbar-royal .nav-link:hover, 
+.navbar-royal .nav-link.active {
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+/* Custom Buttons */
+.btn-gold {
+    background: var(--gold-gradient);
+    color: #060F24;
+    font-weight: 600;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-gold:hover {
+    background: var(--gold-gradient-hover);
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+.btn-outline-gold {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    font-weight: 600;
+    padding: 10px 26px;
+    border-radius: 50px;
+    transition: var(--transition);
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: #060F24;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 140px 0 100px 0;
+    background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(13, 35, 82, 0.5), transparent 50%);
+    overflow: hidden;
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 350px;
+    height: 350px;
+    background: rgba(212, 175, 55, 0.08);
+    border-radius: 50%;
+    filter: blur(80px);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Event Cards */
+.event-card {
+    transition: var(--transition);
+    overflow: hidden;
+    position: relative;
+}
+.event-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(212, 175, 55, 0.2);
+}
+.event-card-img-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.event-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.event-card:hover .event-card-img {
+    transform: scale(1.08);
+}
+.category-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(6, 15, 36, 0.85);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+}
+
+/* Stats Counter Card */
+.stat-card {
+    padding: 30px;
+    text-align: center;
+    border-radius: 16px;
+    transition: var(--transition);
+}
+.stat-card:hover {
+    border-color: var(--gold);
+    transform: scale(1.03);
+}
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Registration Ticket Pass */
+.ticket-card {
+    background: linear-gradient(145deg, #0B1B3D, #0D2352);
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.ticket-card::before, .ticket-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30px;
+    height: 30px;
+    background: var(--bg-dark);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+.ticket-card::before { left: -16px; border-right: 2px solid var(--gold); }
+.ticket-card::after { right: -16px; border-left: 2px solid var(--gold); }
+
+/* Forms */
+.form-control-royal, .form-select-royal {
+    background: rgba(6, 15, 36, 0.6);
+    border: 1px solid var(--glass-border);
+    color: #FFFFFF !important;
+    border-radius: 10px;
+    padding: 12px 16px;
+    transition: var(--transition);
+}
+.form-control-royal:focus, .form-select-royal:focus {
+    background: rgba(6, 15, 36, 0.85);
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
+    outline: none;
+}
+.form-control-royal::placeholder {
+    color: var(--text-muted);
+}
+.form-label {
+    font-weight: 500;
+    color: #E2E8F0;
+    margin-bottom: 6px;
+}
+
+/* Footer */
+.footer-royal {
+    background: #040917;
+    border-top: 1px solid var(--glass-border);
+    padding: 60px 0 30px 0;
+    margin-top: 80px;
+}
+
+/* Scroll To Top Button */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    background: var(--gold-gradient);
+    color: #060F24;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 999;
+}
+.scroll-to-top.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Toast Notifications */
+.toast-royal {
+    background: rgba(13, 35, 82, 0.95);
+    border: 1px solid var(--gold);
+    color: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .ticket-card {
+        padding: 20px;
+    }
+}
